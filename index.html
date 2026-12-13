@@ -162,7 +162,9 @@
       <section class="writing" aria-labelledby="writing-title">
         <h2 class="section-title" id="writing-title">Тексты</h2>
         <ul class="post-list" id="latest-posts" aria-live="polite" aria-busy="false">
-          <li class="post-status">Последние тексты можно прочитать в блоге.</li>
+          <li><a href="https://blog.daniyar.link/lishnie-idei/?utm_source=link" target="_blank" rel="noopener noreferrer">Лишние идеи</a></li>
+          <li><a href="https://blog.daniyar.link/chto-stoit-ostavit-liudiam/?utm_source=link" target="_blank" rel="noopener noreferrer">Что стоит оставить людям</a></li>
+          <li><a href="https://blog.daniyar.link/zakanchivat-rabotu-poka-vsio-idiot-khorosho/?utm_source=link" target="_blank" rel="noopener noreferrer">Заканчивать работу, пока всё идёт хорошо</a></li>
         </ul>
         <a class="blog-link" href="https://blog.daniyar.link/" target="_blank" rel="noopener noreferrer">Открыть блог</a>
       </section>
@@ -225,7 +227,6 @@
       postList.replaceChildren(item);
     }
 
-    showPostStatus('Загрузка текстов…');
     postList.setAttribute('aria-busy', 'true');
     fetch('https://blog.daniyar.link/ghost/api/content/posts/?key=a1fc466fb7c41c6cfec3607426&limit=5&fields=title,url&order=published_at%20desc', { signal: controller.signal })
       .then(response => {
@@ -251,7 +252,9 @@
         if (items.length) postList.replaceChildren(...items);
         else showPostStatus('Пока нет опубликованных текстов.');
       })
-      .catch(() => showPostStatus('Не удалось загрузить тексты. Их можно прочитать в блоге.'))
+      .catch(() => {
+        // Keep the links rendered in HTML if Ghost is unavailable.
+      })
       .finally(() => {
         clearTimeout(timeout);
         postList.setAttribute('aria-busy', 'false');

@@ -147,7 +147,7 @@ All resting links use dark ink and use grey underlines with thickness (1px) and 
 
 ### Writing list
 
-Up to five latest titles appear as ordinary linked list rows. They use the full writing section width and natural line wrapping, without truncation, cards, or a constrained title column. Muted loading, empty, and failure messages occupy the same list region. The separate blog navigation link follows after (24px), in smaller (16px) type and the shared dark link color.
+Up to five latest titles appear as ordinary linked list rows. They use the full writing section width and natural line wrapping, without truncation, cards, or a constrained title column. The initial links stay visible while Ghost loads and if the request fails. A muted message appears if Ghost confirms there are no published posts. The separate blog navigation link follows after (24px), in smaller (16px) type and the shared dark link color.
 
 ### Project entries
 
