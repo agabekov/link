@@ -107,6 +107,8 @@ Show the current Kaspi.kz role, the Aviata newsletter and the career link on the
 
 Load the last year of public activity for agabekov from the [GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api). The seven-row SVG scales to the available width. It uses five olive shades, a title for each day, an accessible date range and a visible yearly total. Keep the profile link available during loading and on failure. Never substitute invented activity.
 
+When updating `assets/github-calendar.js`, set its `?v=` in `index.html` to the first eight characters of the new SHA-256 hash. This keeps cached scripts from targeting outdated elements after a layout change.
+
 ## Music
 
-The entire row opens the Spotify playlist. The cover, title, caption and arrow remain visible on phones. The three sample tracks appear above the mobile breakpoint. The cover and sample tracks are static. Update them alongside the playlist link, name and accessible label when changing playlists.
+The entire row opens the Spotify playlist. The cover, title and arrow remain visible on phones. The three sample tracks appear above the mobile breakpoint. The cover and sample tracks are static. Update them alongside the playlist link, name and accessible label when changing playlists.

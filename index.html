@@ -145,7 +145,6 @@
     }
     .music-cover { width: clamp(88px, 12vw, 116px); height: auto; border-radius: 3px; }
     .music-name { display: block; font: 400 clamp(24px, 3vw, 30px)/1.25 var(--serif); letter-spacing: -0.02em; }
-    .music-caption { display: block; color: var(--secondary); font-size: var(--small); }
     .tracks { margin-left: auto; font-size: var(--small); line-height: 1.7; }
     .music-arrow {
       flex: none;
@@ -233,10 +232,7 @@
         <h2 class="section-title" id="music-title">Музыка</h2>
         <a class="music-link" href="https://open.spotify.com/playlist/6FeJrrnQz9DMcxs1FjWzNA" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист Spotify 2026 в Spotify">
           <img class="music-cover" src="assets/plates/spotify-2026.jpg" alt="" width="300" height="300" loading="lazy">
-          <span>
-            <span class="music-name">Spotify 2026</span>
-            <span class="music-caption">Плейлист Данияра</span>
-          </span>
+          <span class="music-name">Spotify 2026</span>
           <span class="tracks">Золототонны · ZOLOTO<br>Monument · Röyksopp, Robyn<br>Sunday · Hurts</span>
           <svg class="music-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 19 19 5M6 5h13v13"/>
@@ -291,7 +287,7 @@
         postList.setAttribute('aria-busy', 'false');
       });
   </script>
-  <script src="assets/github-calendar.js" defer></script>
+  <script src="assets/github-calendar.js?v=855dac18" defer></script>
   <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
 </body>
 </html>
