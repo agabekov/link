@@ -19,12 +19,15 @@
   <style>
     :root {
       color-scheme: light;
-      --background: #f8f8f8;
-      --text: #252525;
-      --secondary: #646464;
-      --line: #dededb;
-      --accent: #56634e;
-      --underline: #a2a29c;
+      --background: #fcfaf5;
+      --text: #292724;
+      --secondary: #69655f;
+      --line: #d6cfc0;
+      --accent: #854634;
+      --serif: 'Old Standard TT', Georgia, serif;
+      --column-gap: clamp(30px, 4.5vw, 44px);
+      --section-space: clamp(21px, 3vw, 30px);
+      --small: clamp(14px, 1.55vw, 16px);
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -32,28 +35,25 @@
       margin: 0;
       background: var(--background);
       color: var(--text);
-      font-family: 'Onest', sans-serif;
-      font-size: clamp(18px, 1.5vw, 22px);
-      line-height: 1.5;
+      font: clamp(16px, 1.8vw, 18px)/1.52 'Onest', sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    ::selection { background: #dfe5d9; color: var(--text); }
+    ::selection { background: #eeddd1; color: var(--text); }
+    h1, h2, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
     a {
-      color: var(--text);
-      text-decoration-color: var(--underline);
+      color: inherit;
+      text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
       text-decoration-thickness: 1px;
-      text-underline-offset: 5px;
+      text-underline-offset: 4px;
       overflow-wrap: anywhere;
     }
     a:hover { color: var(--accent); text-decoration-color: currentColor; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 2px; }
-    h1, h2, p { margin: 0; }
-    h1, h2 { text-wrap: balance; }
-    .page { width: min(1160px, calc(100% - 96px)); margin-inline: auto; padding-block: 96px 44px; }
-    .header { text-align: center; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+    .page { width: min(840px, 86%); margin-inline: auto; padding-block: clamp(36px, 5vw, 64px); }
+    .header { text-align: center; padding-bottom: var(--section-space); }
     .avatar {
-      display: block;
-      width: clamp(96px, 8.72vw, 128px);
+      width: clamp(62px, 8.5vw, 86px);
       aspect-ratio: 1;
       margin-inline: auto;
       border-radius: 50%;
@@ -68,80 +68,113 @@
       transform-origin: 50% 28%;
     }
     .name {
-      margin-top: 24px;
-      font-family: 'Old Standard TT', Georgia, serif;
-      font-size: clamp(40px, 4.22vw, 62px);
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+      margin-top: clamp(13px, 1.8vw, 18px);
+      font: 400 clamp(34px, 7vw, 64px)/1.14 var(--serif);
+      letter-spacing: -0.035em;
+      text-wrap: balance;
     }
     .tagline {
-      max-width: 440px;
-      margin: 18px auto 0;
+      margin-top: 5px;
       color: var(--secondary);
-      font-size: clamp(18px, 1.36vw, 20px);
-      line-height: 1.4;
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.45;
       text-wrap: balance;
     }
     .social {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      align-items: center;
-      gap: 8px clamp(28px, 3.5vw, 52px);
-      margin-top: 26px;
-      font-size: clamp(16px, 1.36vw, 20px);
-      line-height: 1.5;
+      gap: 8px 24px;
+      margin-top: 12px;
+      font-size: var(--small);
+      line-height: 2;
     }
-    .social a { display: inline-flex; align-items: center; min-height: 32px; }
-    main { margin-top: 80px; }
-    .section-title { font-size: clamp(22px, 1.77vw, 26px); line-height: 1.25; font-weight: 600; }
-    .writing { padding-bottom: 36px; border-bottom: 1px solid var(--line); }
-    .post-list, .entry-list { list-style: none; padding: 0; margin: 16px 0 0; }
-    .post-list li + li { margin-top: 14px; }
-    .post-list a { display: inline; line-height: 1.6; }
-    .post-status { color: var(--secondary); font-size: clamp(18px, 1.43vw, 21px); }
-    .blog-link { display: inline-block; margin-top: 24px; font-size: 16px; }
-    .projects { margin-top: 38px; }
-    .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px clamp(48px, 8.2vw, 120px); }
-    .entry-description { margin-top: 2px; color: var(--secondary); font-size: clamp(17px, 1.36vw, 20px); }
-    .work { margin-top: 48px; }
-    .work-copy { max-width: 900px; margin-top: 16px; color: var(--secondary); font-size: clamp(17px, 1.36vw, 20px); }
-    .work-copy p + p { margin-top: 14px; }
-    .career-link { display: inline-block; margin-top: 20px; font-size: 16px; }
-    .music { margin-top: 48px; }
-    .spotify-shell { max-width: 900px; margin-top: 16px; overflow: hidden; border-radius: 4px; background: #1f1f1f; }
-    .spotify-player { display: block; width: 100%; height: 480px; border: 0; }
-    .music-link { display: inline-block; margin-top: 16px; font-size: 16px; }
-    .github { margin-top: 48px; }
-    .github-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-    .github-profile { font-size: 16px; }
-    .github-status { margin-top: 16px; color: var(--secondary); font-size: 16px; }
-    .github-scroll { overflow-x: auto; margin-top: 16px; padding-bottom: 8px; }
-    .github-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    .github-graph { display: block; width: 100%; min-width: 720px; }
-    .github-graph text { fill: var(--secondary); font-size: 12px; }
-    .github-day[data-level="0"], .github-key[data-level="0"] { fill: #e8e8e4; background: #e8e8e4; }
-    .github-day[data-level="1"], .github-key[data-level="1"] { fill: #d1d9c9; background: #d1d9c9; }
-    .github-day[data-level="2"], .github-key[data-level="2"] { fill: #a6b798; background: #a6b798; }
-    .github-day[data-level="3"], .github-key[data-level="3"] { fill: #7e946e; background: #7e946e; }
-    .github-day[data-level="4"], .github-key[data-level="4"] { fill: var(--accent); background: var(--accent); }
-    .github-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 8px; color: var(--secondary); font-size: 14px; }
-    .github-legend { display: flex; align-items: center; gap: 5px; }
-    .github-key { display: inline-block; width: 11px; height: 11px; border-radius: 2px; }
-    @media (max-width: 700px) {
-      body { font-size: 18px; }
-      .page { width: calc(100% - 48px); padding-block: 56px 32px; }
-      .avatar { width: 88px; }
-      .name { margin-top: 20px; font-size: clamp(34px, 8.7vw, 40px); line-height: 1.15; }
-      .tagline { max-width: 340px; margin-top: 16px; font-size: 17px; }
-      .social { gap: 6px 18px; margin-top: 24px; font-size: 15px; }
-      main { margin-top: 56px; }
-      .section-title { font-size: 22px; }
-      .writing { padding-bottom: 28px; }
-      .projects { margin-top: 30px; }
-      .project-list { grid-template-columns: 1fr; }
-      .entry-description { font-size: 17px; }
+    main, .post-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--column-gap);
+    }
+    section { padding-block: var(--section-space); border-top: 1px solid var(--line); }
+    .writing, .github, .music { grid-column: 1 / -1; }
+    .section-title {
+      color: var(--accent);
+      font-size: var(--small);
+      line-height: 1.5;
+      letter-spacing: 0.035em;
+      font-weight: 600;
+    }
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .section-heading a, .career-link { font-size: var(--small); color: var(--accent); }
+    .section-heading, section > .section-title { margin-bottom: clamp(14px, 1.9vw, 20px); }
+    .writing { border-top: 3px double var(--text); }
+    .post-list { font-size: clamp(17px, 2vw, 21px); line-height: 1.35; letter-spacing: -0.02em; }
+    .post-list a { display: block; text-decoration: none; text-wrap: pretty; }
+    .post-list a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+    .post-list li:first-child:not(.post-status) {
+      font: 400 clamp(34px, 5.1vw, 50px)/1.1 var(--serif);
+      letter-spacing: -0.04em;
+    }
+    .post-list li:first-child a { text-wrap: balance; }
+    .post-list li:nth-child(n+3) { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .post-status { color: var(--secondary); font-size: 1rem; }
+    .work-copy p + p { margin-top: 8px; color: var(--secondary); }
+    .career-link { display: inline-block; margin-top: 14px; }
+    .project-list li + li { margin-top: 14px; }
+    .project-list a { font-size: clamp(18px, 2vw, 21px); }
+    .entry-description { color: var(--secondary); }
+    .github-status, .github-meta { color: var(--secondary); font-size: var(--small); }
+    .github-graph { display: block; width: 100%; }
+    .github-day[data-level="0"] { fill: #e7e5dc; }
+    .github-day[data-level="1"] { fill: #cfd5c2; }
+    .github-day[data-level="2"] { fill: #a5b494; }
+    .github-day[data-level="3"] { fill: #7e926b; }
+    .github-day[data-level="4"] { fill: #56634e; }
+    .github-meta { margin-top: 8px; }
+    .music { padding-bottom: 0; }
+    .music-link {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.5vw, 24px);
+      text-decoration: none;
+    }
+    .music-cover { width: clamp(88px, 12vw, 116px); height: auto; border-radius: 3px; }
+    .music-name { display: block; font: 400 clamp(24px, 3vw, 30px)/1.25 var(--serif); letter-spacing: -0.02em; }
+    .music-caption { display: block; color: var(--secondary); font-size: var(--small); }
+    .tracks { margin-left: auto; font-size: var(--small); line-height: 1.7; }
+    .music-arrow {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--accent);
+    }
+    .music-link:hover .music-arrow { border-color: currentColor; }
+    @media (min-width: 681px) {
+      /* The lead spans the four possible companion stories. */
+      .post-list { grid-template-rows: repeat(4, auto); }
+      .post-list li:first-child { grid-row: 1 / -1; }
+      .post-list li:only-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 680px) {
+      .page { width: calc(100% - 44px); }
+      .name { font-size: clamp(30px, 9vw, 42px); }
+      .tagline { max-width: 340px; margin-inline: auto; }
+      main, .post-list { grid-template-columns: minmax(0, 1fr); }
+      .post-list li:first-child:not(.post-status) { font-size: clamp(29px, 8vw, 36px); }
+      .post-list li:nth-child(2) { margin-top: 16px; }
+      .music-link { gap: 12px; }
+      .music-cover { width: clamp(56px, 17vw, 80px); }
+      .music-name { font-size: 21px; }
+      .tracks { display: none; }
+      .music-arrow { margin-left: auto; }
     }
   </style>
 </head>
@@ -158,25 +191,24 @@
     </header>
     <main>
       <section class="writing" aria-labelledby="writing-title">
-        <h2 class="section-title" id="writing-title">Блог</h2>
-        <ul class="post-list" id="latest-posts" aria-live="polite" aria-busy="false">
-          <li><a href="https://blog.daniyar.link/lishnie-idei/?utm_source=link" target="_blank" rel="noopener noreferrer">Лишние идеи</a></li>
-          <li><a href="https://blog.daniyar.link/chto-stoit-ostavit-liudiam/?utm_source=link" target="_blank" rel="noopener noreferrer">Что стоит оставить людям</a></li>
-          <li><a href="https://blog.daniyar.link/zakanchivat-rabotu-poka-vsio-idiot-khorosho/?utm_source=link" target="_blank" rel="noopener noreferrer">Заканчивать работу, пока всё идёт хорошо</a></li>
-        </ul>
-        <a class="blog-link" href="https://blog.daniyar.link/?utm_source=link&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Открыть блог</a>
+        <div class="section-heading">
+          <h2 class="section-title" id="writing-title">Блог</h2>
+          <a href="https://blog.daniyar.link/?utm_source=link&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Перейти в блог</a>
+        </div>
+        <ul class="post-list" id="latest-posts" aria-live="polite" aria-busy="false"></ul>
+        <noscript><p class="post-status">Не удалось загрузить посты.</p></noscript>
       </section>
       <section class="work" aria-labelledby="work-title">
         <h2 class="section-title" id="work-title">Работа</h2>
         <div class="work-copy">
-          <p>В прошлом: Старший копирайтер агентства «Комбинат» → Редактор Aviata.kz → Редактор Forte.kz → UX-копирайтер Airba Marketplace. Придумал рассылку Данияра из Авиаты и писал её 8 лет.</p>
-          <p>Сейчас отвечаю за сервис Гид в Kaspi.kz.</p>
+          <p>Сейчас отвечаю за сервис Гид в Kaspi.kz.</p>
+          <p>Придумал рассылку Данияра из Авиаты и писал её 8 лет.</p>
         </div>
         <a class="career-link" href="https://work.daniyar.link/?utm_source=link&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Подробнее о карьере</a>
       </section>
       <section class="projects" aria-labelledby="projects-title">
         <h2 class="section-title" id="projects-title">Проекты</h2>
-        <ul class="entry-list project-list">
+        <ul class="project-list">
           <li>
             <a href="https://www.vrdct.app/?utm_source=link&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Verdict</a>
             <p class="entry-description">Приложение для любителей кино</p>
@@ -188,27 +220,28 @@
         </ul>
       </section>
       <section class="github" aria-labelledby="github-title">
-        <div class="github-heading">
+        <div class="section-heading">
           <h2 class="section-title" id="github-title">GitHub</h2>
-          <a class="github-profile" href="https://github.com/agabekov" target="_blank" rel="noopener noreferrer">agabekov</a>
+          <a href="https://github.com/agabekov" target="_blank" rel="noopener noreferrer">agabekov</a>
         </div>
         <p class="github-status" id="github-status" role="status">Активность можно посмотреть в профиле GitHub.</p>
-        <div class="github-scroll" id="github-scroll" role="region" aria-label="Календарь активности GitHub за последний год" tabindex="0" hidden></div>
-        <div class="github-meta" id="github-meta" hidden>
-          <p id="github-summary"></p>
-          <div class="github-legend" aria-hidden="true">
-            <span>Меньше</span>
-            <span class="github-key" data-level="0"></span><span class="github-key" data-level="1"></span><span class="github-key" data-level="2"></span><span class="github-key" data-level="3"></span><span class="github-key" data-level="4"></span>
-            <span>Больше</span>
-          </div>
+        <div id="github-calendar" hidden>
+          <p class="github-meta" id="github-summary"></p>
         </div>
       </section>
       <section class="music" aria-labelledby="music-title">
         <h2 class="section-title" id="music-title">Музыка</h2>
-        <div class="spotify-shell">
-          <iframe class="spotify-player" src="https://open.spotify.com/embed/playlist/6FeJrrnQz9DMcxs1FjWzNA?utm_source=generator&amp;theme=0&amp;si=f0040b8b1ff146be" title="Мой плейлист в Spotify" width="100%" height="480" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" allowfullscreen></iframe>
-        </div>
-        <a class="music-link" href="https://open.spotify.com/playlist/6FeJrrnQz9DMcxs1FjWzNA" target="_blank" rel="noopener noreferrer">Открыть в Spotify</a>
+        <a class="music-link" href="https://open.spotify.com/playlist/6FeJrrnQz9DMcxs1FjWzNA" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист Spotify 2026 в Spotify">
+          <img class="music-cover" src="assets/plates/spotify-2026.jpg" alt="" width="300" height="300" loading="lazy">
+          <span>
+            <span class="music-name">Spotify 2026</span>
+            <span class="music-caption">Плейлист Данияра</span>
+          </span>
+          <span class="tracks">Золототонны · ZOLOTO<br>Monument · Röyksopp, Robyn<br>Sunday · Hurts</span>
+          <svg class="music-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13"/>
+          </svg>
+        </a>
       </section>
     </main>
   </div>
@@ -224,6 +257,7 @@
       postList.replaceChildren(item);
     }
 
+    showPostStatus('Загружаем посты…');
     postList.setAttribute('aria-busy', 'true');
     fetch('https://blog.daniyar.link/ghost/api/content/posts/?key=a1fc466fb7c41c6cfec3607426&limit=5&fields=title,url&order=published_at%20desc', { signal: controller.signal })
       .then(response => {
@@ -247,10 +281,10 @@
           return item;
         });
         if (items.length) postList.replaceChildren(...items);
-        else showPostStatus('Пока нет опубликованных текстов.');
+        else showPostStatus('Пока нет опубликованных постов.');
       })
       .catch(() => {
-        // Keep the links rendered in HTML if Ghost is unavailable.
+        showPostStatus('Не удалось загрузить посты.');
       })
       .finally(() => {
         clearTimeout(timeout);
