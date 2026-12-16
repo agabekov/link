@@ -81,7 +81,7 @@ components:
 
 ## Журнал
 
-The page uses warm paper, dark text and small terracotta section headings. Keep the portrait, full name, personal quote and social links centered. A double rule introduces the blog. Single rules separate the remaining sections. Keep the page light in both system themes, with flat surfaces and no decorative motion.
+The page uses warm paper, dark text and small terracotta section headings. Keep the portrait, full name, personal quote and social links centered. Use whitespace below the header, between posts and between sections. Keep the page light in both system themes, with flat surfaces and no decorative motion.
 
 ## Typography and links
 
@@ -111,4 +111,4 @@ When updating `assets/github-calendar.js`, set its `?v=` in `index.html` to the 
 
 ## Music
 
-The entire row opens the Spotify playlist. The cover, title and arrow remain visible on phones. The three sample tracks appear above the mobile breakpoint. The cover and sample tracks are static. Update them alongside the playlist link, name and accessible label when changing playlists.
+The entire row opens the Spotify playlist. The cover, title and arrow remain visible on phones. The seven featured artists appear in three lines above the mobile breakpoint. The cover and artist list are static. Update them alongside the playlist link, name and accessible label when changing playlists.

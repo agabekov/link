@@ -94,7 +94,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: var(--column-gap);
     }
-    section { padding-block: var(--section-space); border-top: 1px solid var(--line); }
+    section { padding-block: var(--section-space); }
     .writing, .github, .music { grid-column: 1 / -1; }
     .section-title {
       color: var(--accent);
@@ -112,7 +112,6 @@
     }
     .section-heading a, .career-link { font-size: var(--small); color: var(--accent); }
     .section-heading, section > .section-title { margin-bottom: clamp(14px, 1.9vw, 20px); }
-    .writing { border-top: 3px double var(--text); }
     .post-list { font-size: clamp(17px, 2vw, 21px); line-height: 1.35; letter-spacing: -0.02em; }
     .post-list a { display: block; text-decoration: none; text-wrap: pretty; }
     .post-list a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
@@ -121,7 +120,7 @@
       letter-spacing: -0.04em;
     }
     .post-list li:first-child a { text-wrap: balance; }
-    .post-list li:nth-child(n+3) { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .post-list li:nth-child(n+3) { margin-top: 20px; }
     .post-status { color: var(--secondary); font-size: 1rem; }
     .work-copy p + p { margin-top: 8px; color: var(--secondary); }
     .career-link { display: inline-block; margin-top: 14px; }
@@ -145,7 +144,7 @@
     }
     .music-cover { width: clamp(88px, 12vw, 116px); height: auto; border-radius: 3px; }
     .music-name { display: block; font: 400 clamp(24px, 3vw, 30px)/1.25 var(--serif); letter-spacing: -0.02em; }
-    .tracks { margin-left: auto; font-size: var(--small); line-height: 1.7; }
+    .music-artists { margin-left: auto; font-size: var(--small); line-height: 1.7; }
     .music-arrow {
       flex: none;
       width: 44px;
@@ -172,7 +171,7 @@
       .music-link { gap: 12px; }
       .music-cover { width: clamp(56px, 17vw, 80px); }
       .music-name { font-size: 21px; }
-      .tracks { display: none; }
+      .music-artists { display: none; }
       .music-arrow { margin-left: auto; }
     }
   </style>
@@ -233,7 +232,7 @@
         <a class="music-link" href="https://open.spotify.com/playlist/6FeJrrnQz9DMcxs1FjWzNA" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист Spotify 2026 в Spotify">
           <img class="music-cover" src="assets/plates/spotify-2026.jpg" alt="" width="300" height="300" loading="lazy">
           <span class="music-name">Spotify 2026</span>
-          <span class="tracks">Золототонны · ZOLOTO<br>Monument · Röyksopp, Robyn<br>Sunday · Hurts</span>
+          <span class="music-artists">Röyksopp, Weval, Hurts,<br>Kasabian, Beirut, Arcade Fire,<br>Two Door Cinema Club</span>
           <svg class="music-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 19 19 5M6 5h13v13"/>
           </svg>
