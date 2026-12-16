@@ -105,7 +105,9 @@ Show the current Kaspi.kz role, the Aviata newsletter and the career link on the
 
 ## GitHub
 
-Load the last year of public activity for agabekov from the [GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api). The seven-row SVG scales to the available width. It uses five olive shades, a title for each day, an accessible date range and a visible yearly total. Keep the profile link available during loading and on failure. Never substitute invented activity.
+Load the last year of public activity for agabekov from the [GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api). The seven-row SVG scales to the available width. It uses five shades derived from the section heading color and the page background, a title for each day, an accessible date range and a visible yearly total. Keep the profile link available during loading and on failure. Never substitute invented activity.
+
+Place abbreviated month labels below the grid. On narrow screens, show every other label and keep the full grid visible.
 
 When updating `assets/github-calendar.js`, set its `?v=` in `index.html` to the first eight characters of the new SHA-256 hash. This keeps cached scripts from targeting outdated elements after a layout change.
 
