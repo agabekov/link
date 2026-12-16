@@ -76,7 +76,7 @@ components:
 
 A quiet personal page built around a small natural portrait, a centered full name, and readable text links. The approved centered composition uses almost-white paper, dark text, grey supporting copy, and generous space.
 
-The serif name adds a personal, literary character; the sans-serif content stays direct. Writing occupies the full content width, followed by a two-column project grid, with Verdict first and Oneway second. The system remains light regardless of the device theme.
+The serif name adds a personal, literary character; the sans-serif content stays direct. Writing occupies the full content width, followed by a two-column project grid, with Verdict first and NoName second. The system remains light regardless of the device theme.
 
 **Key Characteristics:**
 
@@ -151,7 +151,7 @@ Up to five latest titles appear as ordinary linked list rows. They use the full 
 
 ### Project entries
 
-Projects pair a dark underlined name with a grey description beneath one shared section heading. Verdict is on the left and Oneway on the right in equal desktop columns; on mobile they stack in the same order. The work section precedes projects as a separate full-width section.
+Projects pair a dark underlined name with a grey description beneath one shared section heading. Verdict is on the left and NoName on the right in equal desktop columns; on mobile they stack in the same order. The work section precedes projects as a separate full-width section.
 
 ### Work
 
