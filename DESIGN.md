@@ -85,7 +85,7 @@ The page uses warm paper, dark text and small terracotta section headings. Keep 
 
 ## Typography and links
 
-Old Standard TT sets the name, latest article and playlist title. Onest sets the other titles, descriptions and links. Both fonts ship locally in Cyrillic and Latin WOFF2 subsets. Article titles wrap in full. Text links use fine underlines, except for the article headlines and the playlist row. Links change color on hover and show a 2px outline on keyboard focus.
+Old Standard TT sets the name and latest article. Onest sets the playlist title, other titles, descriptions and links. Both fonts ship locally in Cyrillic and Latin WOFF2 subsets. Article titles wrap in full. Text links use fine underlines, except for the article headlines and the playlist row. Links change color on hover and show a 2px outline on keyboard focus.
 
 ## Layout
 
